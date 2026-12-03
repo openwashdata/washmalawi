@@ -1,6 +1,6 @@
 # Description ------------------------------------------------------------------
 # R script to process uploaded raw data into a tidy, analysis-ready data frame
-# 
+#
 # This script reads the SDG Household Level Survey data for Malawi and performs
 # basic data cleaning before exporting to multiple formats (.rda, .csv, .xlsx)
 # Load packages ----------------------------------------------------------------
@@ -24,10 +24,6 @@ data_in <- readr::read_csv("data-raw/SDG Household Level Survey.csv")
 #   clean_names()
 
 # Tidy data --------------------------------------------------------------------
-# Remove rows where the 'latitude' column contains NULL (NA) values
-data_in <- data_in %>%
-  filter(!is.na(latitude))
-
 # Date processing: Convert from m/d/y H:M format to d/m/y character format
 data_in <- data_in %>%
   mutate(date_submitted = mdy_hm(date_submitted),
