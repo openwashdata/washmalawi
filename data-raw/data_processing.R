@@ -3,41 +3,48 @@
 #
 # This script reads the SDG Household Level Survey data for Malawi and performs
 # basic data cleaning before exporting to multiple formats (.rda, .csv, .xlsx)
+#
+# Data protection: the raw file in this repository is a reduced file. The
+# household coordinates were removed and the submission timestamp was cut to
+# the month before the file was added here. The file with the precise values
+# is not part of this repository. The steps below apply the same reduction
+# again, so that a raw file with more detail can never reach the package data.
+
 # Load packages ----------------------------------------------------------------
 ## Run the following code in console if you don't have the packages
-## install.packages(c("usethis", "fs", "here", "readr", "readxl", "openxlsx"))
+## install.packages(c("usethis", "fs", "here", "readr", "dplyr", "openxlsx"))
 library(usethis)
 library(fs)
 library(here)
 library(readr)
 library(dplyr)
-library(readxl)
 library(openxlsx)
-library(lubridate)
 
 # Load Data --------------------------------------------------------------------
-# Load the necessary data from a CSV file
-data_in <- readr::read_csv("data-raw/SDG Household Level Survey.csv")
-
-# (Optional) Read and clean the codebook if needed (commented out for now)
-# codebook <- readxl::read_excel("data-raw/codebook.xlsx") %>%
-#   clean_names()
+data_in <- readr::read_csv(
+  "data-raw/SDG Household Level Survey.csv",
+  col_types = readr::cols(
+    water_collection_time_mins = readr::col_double(),
+    time_not_known = readr::col_logical(),
+    water_insufficiency_30days_not_known = readr::col_logical(),
+    .default = readr::col_character()
+  )
+)
 
 # Tidy data --------------------------------------------------------------------
-# Date processing: Convert from m/d/y H:M format to d/m/y character format
-data_in <- data_in %>%
-  mutate(date_submitted = mdy_hm(date_submitted),
-         date_submitted = as.Date(date_submitted))
+# Data protection step 1: no household coordinates in the package data
+washmalawi <- data_in |>
+  select(-any_of(c("latitude", "longitude")))
 
-# Reformat the date to d/m/y format (character format)
-data_in <- data_in %>%
-  mutate(date_submitted = format(date_submitted, "%d/%m/%Y"))
+# Data protection step 2: submission date at month precision ("YYYY-MM")
+washmalawi <- washmalawi |>
+  mutate(date_submitted = substr(date_submitted, 1, 7))
 
-# Note: Column names in the raw data appear to already match the final variable names
-# documented in dictionary.csv. No explicit renaming step is shown here.
-
-# Assign data to a variable
-washmalawi <- data_in
+stopifnot(
+  !any(c("latitude", "longitude") %in% names(washmalawi)),
+  all(grepl("^[0-9]{4}-[0-9]{2}$", washmalawi$date_submitted)),
+  nrow(washmalawi) == 23112
+)
 
 # Export Data ------------------------------------------------------------------
 usethis::use_data(washmalawi, overwrite = TRUE)
@@ -47,5 +54,3 @@ readr::write_csv(washmalawi,
 openxlsx::write.xlsx(washmalawi,
                      here::here("inst", "extdata", paste0("washmalawi",
                                                           ".xlsx")))
-
-

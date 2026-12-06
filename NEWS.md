@@ -1,3 +1,14 @@
+# washmalawi 2.0.0
+
+## Data protection
+
+* The columns `latitude` and `longitude` are removed. They gave the location of each household. The location is now given by `district` and `traditional_authority` only.
+* `date_submitted` now gives the month of submission as text in the format YYYY-MM. Before, it gave the day.
+* The raw file in `data-raw/` is replaced by a reduced file without coordinates and without the time of submission. The second raw file is removed.
+* The two maps in the README are replaced by a figure at district level.
+* The dataset now has 25 variables. The number of rows is unchanged (23,112). The rows are in a new order.
+* The dictionary gains the missing entry for `water_insufficiency_30days_not_known`.
+
 # washmalawi 1.0.1
 
 * Minor release to enable Zenodo DOI generation

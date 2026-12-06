@@ -1,7 +1,5 @@
 directory,file_name,variable_name,variable_type,description
-data/,washmalawi.rda,date_submitted,character,The date on which the household survey form was submitted.
-data/,washmalawi.rda,latitude,numeric,The geographic latitude coordinate of the household location.
-data/,washmalawi.rda,longitude,numeric,The geographic longitude coordinate of the household location.
+data/,washmalawi.rda,date_submitted,character,"The month in which the household survey form was submitted, in the format YYYY-MM. The day and the time of day are not published."
 data/,washmalawi.rda,water_point_identification_method,character,Method used to identify the water point
 data/,washmalawi.rda,traditional_authority,character,The name of the Traditional Authority where the household is located.
 data/,washmalawi.rda,district,character,The name of the district where the household is located.
@@ -10,6 +8,7 @@ data/,washmalawi.rda,water_source_location,character,Location of the water sourc
 data/,washmalawi.rda,water_collection_time_mins,numeric,"Estimated round-trip time in minutes to collect water, including waiting time."
 data/,washmalawi.rda,time_not_known,logical,TRUE if respondent does not know or cannot estimate the water collection time.
 data/,washmalawi.rda,water_insufficiency_30days,character,Whether the household experienced water insufficiency in the past 30 days
+data/,washmalawi.rda,water_insufficiency_30days_not_known,logical,TRUE if the respondent does not know whether the household experienced water insufficiency in the past 30 days.
 data/,washmalawi.rda,water_quality_tested,character,Whether the water quality at the source has been tested.
 data/,washmalawi.rda,bacteriological_test_done_at_location,character,Indicates whether a bacteriological test was performed on-site at the household or source.
 data/,washmalawi.rda,parameters_tested_methods,character,List or description of water quality parameters tested and methods used.

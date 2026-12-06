@@ -5,11 +5,9 @@
 \alias{washmalawi}
 \title{SDG Household Level Survey - Malawi (2018 - 2023)}
 \format{
-A tibble with 23112 rows and 27 variables
+A tibble with 23112 rows and 25 variables
 \describe{
-\item{date_submitted}{The date when the survey was submitted.}
-\item{latitude}{Latitude coordinate of the survey location.}
-\item{longitude}{Longitude coordinate of the survey location.}
+\item{date_submitted}{The month in which the survey was submitted, as text in the format YYYY-MM.}
 \item{water_point_identification_method}{Method used to identify the water point.}
 \item{traditional_authority}{Traditional authority area where the survey was conducted.}
 \item{district}{District where the survey was conducted.}
@@ -42,8 +40,11 @@ washmalawi
 \description{
 This dataset comprises household-level survey data collected across Malawi between 2018 and 2023 as part of a Sustainable Development Goals (SDG) monitoring initiative.
 The data captures detailed information on household water access, sanitation facilities, hygiene practices, and environmental conditions.
-It includes geolocation data (latitude, longitude, altitude), survey timestamps, and various indicators such as the availability of handwashing facilities, type of toilet
+It includes the district and the traditional authority of each household, the month of the survey, and various indicators such as the availability of handwashing facilities, type of toilet
 used, and waste treatment methods. This dataset is instrumental for assessing progress in WASH (Water, Sanitation, and Hygiene) outcomes and guiding evidence-based
 interventions in underserved communities.
+}
+\details{
+The data hold no household coordinates, and the submission date is given at month precision, to protect the households that took part.
 }
 \keyword{datasets}

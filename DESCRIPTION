@@ -1,6 +1,6 @@
 Package: washmalawi
 Title: WASH Household Level Survey Data 2018 - 2023
-Version: 1.0.1
+Version: 2.0.0
 Authors@R: c(
     person("Emmanuel", "Mhango", , "emmanuellmhango@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-3197-6244")),
@@ -47,13 +47,12 @@ Description: This package provides access to Water, Sanitation, and Hygiene (WAS
 License: CC BY 4.0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Depends: 
     R (>= 3.5)
 LazyData: true
 Language: en-GB
 Config/Needs/website: rmarkdown, brand.yml
-Date: 2025-04-30
+Date: 2026-12-09
 URL: https://github.com/openwashdata/washmalawi
 BugReports: https://github.com/openwashdata/washmalawi/issues
 Suggests: 
@@ -70,3 +69,5 @@ Config/washr/catalog: https://openwashdata.org/pages/gallery/data/
 Config/washr/community: This package is part of [openwashdata](https://openwashdata.org). Browse the [data catalogue](https://openwashdata.org/pages/gallery/data/) or get the [newsletter](https://openwashdata.org/pages/newsletter/).
 Config/washr/version: 1.2.2
 Config/washr/brand: v1.1.0
+Config/roxygen2/version: 8.0.0
+X-schema.org-keywords: WASH, water, sanitation, hygiene, Malawi, household survey, SDG

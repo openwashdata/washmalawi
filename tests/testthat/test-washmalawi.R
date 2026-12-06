@@ -11,12 +11,12 @@ test_that("washmalawi has expected dimensions", {
   expect_equal(nrow(washmalawi), 23112)
   
   # Test number of columns
-  expect_equal(ncol(washmalawi), 27)
+  expect_equal(ncol(washmalawi), 25)
 })
 
 test_that("washmalawi has expected column names", {
   expected_names <- c(
-    "date_submitted", "latitude", "longitude", 
+    "date_submitted",
     "water_point_identification_method", "traditional_authority", 
     "district", "water_source_type", "water_source_location",
     "water_collection_time_mins", "time_not_known",
@@ -35,8 +35,6 @@ test_that("washmalawi has expected column names", {
 
 test_that("washmalawi data types are correct", {
   # Test numeric columns
-  expect_type(washmalawi$latitude, "double")
-  expect_type(washmalawi$longitude, "double")
   expect_type(washmalawi$water_collection_time_mins, "double")
   
   # Test character columns
@@ -48,11 +46,10 @@ test_that("washmalawi data types are correct", {
   expect_type(washmalawi$time_not_known, "logical")
 })
 
-test_that("washmalawi coordinate values are reasonable for Malawi", {
-  # Malawi's approximate bounds
-  # Latitude: -17.13 to -9.37
-  # Longitude: 32.67 to 35.92
-  
-  expect_true(all(washmalawi$latitude >= -17.5 & washmalawi$latitude <= -9))
-  expect_true(all(washmalawi$longitude >= 32 & washmalawi$longitude <= 36.5))
+test_that("washmalawi holds no household coordinates", {
+  expect_false(any(c("latitude", "longitude") %in% names(washmalawi)))
+})
+
+test_that("date_submitted is given at month precision", {
+  expect_true(all(grepl("^[0-9]{4}-[0-9]{2}$", washmalawi$date_submitted)))
 })

@@ -40,7 +40,8 @@ environmental conditions across different communities in Malawi.
 
 Each row represents a completed household survey and includes:
 
--   Survey metadata: submission date, consent, GPS location
+-   Survey metadata: month of submission, district and traditional
+    authority
 
 -   Water point information: type, method of collection, region,
     location accuracy, altitude
@@ -66,8 +67,8 @@ This dataset is suitable for a range of applications, including:
 2.  Public Health Research Identify environmental and behavioral factors
     contributing to hygiene-related illnesses.
 
-3.  Geospatial Analysis Map infrastructure such as boreholes and
-    sanitation facilities to analyze regional disparities.
+3.  Regional Comparison Compare water sources and sanitation
+    facilities between districts and traditional authorities.
 
 4.  Evidence-Based Planning & Advocacy Support national and local
     policymakers in achieving SDG 6: Clean Water and Sanitation for All.
@@ -163,7 +164,6 @@ readr::read_csv("data-raw/dictionary.csv") |>
 library(washmalawi)
 library(dplyr)
 library(ggplot2)
-library(maps)
 # Filter out records with missing or empty 'toilet_type'
 # Then count the number of occurrences for each toilet type
 toilet_data <- washmalawi %>%
@@ -183,29 +183,38 @@ ggplot(toilet_data, aes(x = reorder(toilet_facility_type, n), y = n)) +
   theme_minimal(base_size = 13)
 
 
-# Plots maps for the water collection points 
-# Filter usable water point locations
-water_map_data <- washmalawi %>%
-  filter(!is.na(latitude) & !is.na(longitude))  # Ensure geo-points are valid
+# Plot the number of surveyed households per district by water source
+# The five districts with most surveyed households are shown
+district_data <- washmalawi %>%
+  group_by(district) %>%
+  filter(n() >= 100) %>%
+  ungroup() %>%
+  mutate(water_source = if_else(
+    water_source_type %in% c("Borehole or tubewell", "Unprotected dug well",
+                             "Surface water", "Piped supply"),
+    water_source_type, "Other source")) %>%
+  count(district, water_source)
 
-# Get Malawi map outline
-malawi_map <- map_data("world", region = "Malawi")
-
-# Plot the water point locations
-ggplot() +
-  geom_polygon(data = malawi_map, aes(x = long, y = lat, group = group),
-               fill = "gray90", color = "gray70") +
-  geom_point(data = water_map_data,
-             aes(x = longitude, y = latitude, color = water_source_type),
-             size = 2, alpha = 0.7) +
-  coord_fixed(1.3) +
+ggplot(district_data, aes(x = reorder(district, n, sum), y = n,
+                          fill = water_source)) +
+  geom_col() +
+  coord_flip() +
   labs(
-    title = "Geo-Referenced Water Point Locations in Malawi",
-    x = "Longitude", y = "Latitude", color = "Water Source Type"
+    title = "Surveyed Households per District by Water Source",
+    x = "District", y = "Number of Households", fill = "Water Source"
   ) +
   theme_minimal(base_size = 13) +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom") +
+  guides(fill = guide_legend(nrow = 2))
 ```
+
+## Data protection
+
+To protect the households that took part, the data hold no household
+coordinates and give the submission date at month precision. The raw
+file in `data-raw/` is the reduced file; the file with the precise
+values is not part of this repository. The location of a household is
+given by its district and traditional authority.
 
 ## License
 
