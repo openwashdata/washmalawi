@@ -14,13 +14,14 @@ interventions in underserved communities."><meta property="og:image" content="ht
   "name": "WASH Household Level Survey Data 2018 - 2023",
   "alternateName": "washmalawi",
   "description": "This package provides access to Water, Sanitation, and Hygiene (WASH) household-level survey data collected in Malawi between 2018 and 2023. The dataset includes comprehensive indicators for monitoring WASH-related Sustainable Development Goals at the household level.",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "url": "https://github.com/openwashdata/washmalawi",
   "sameAs": "https://doi.org/10.5281/zenodo.15799918",
   "identifier": "10.5281/zenodo.15799918",
-  "datePublished": "2025-04-30",
+  "datePublished": "2026-12-09",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
+  "keywords": ["WASH", "water", "sanitation", "hygiene", "Malawi", "household survey", "SDG"],
   "creator": [
     {
       "@type": "Person",
@@ -269,28 +270,38 @@ interventions in underserved communities."><meta property="og:image" content="ht
   "publisher": {
     "@type": "Organization",
     "name": "openwashdata",
-    "url": "https://openwashdata.org"
+    "url": "https://openwashdata.org",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Global Health Engineering",
+      "url": "https://ghe.ethz.ch/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ror.org/03zqk4w67",
+        "name": "Institute of Design, Materials and Fabrication",
+        "parentOrganization": {
+          "@type": "Organization",
+          "@id": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich"
+        }
+      }
+    }
   },
   "includedInDataCatalog": {
     "@type": "DataCatalog",
     "name": "openwashdata",
     "url": "https://openwashdata.org/pages/gallery/data/"
   },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Malawi"
+  },
+  "temporalCoverage": "2018/2023",
   "variableMeasured": [
     {
       "@type": "PropertyValue",
       "name": "date_submitted",
-      "description": "The date on which the household survey form was submitted."
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "latitude",
-      "description": "The geographic latitude coordinate of the household location."
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "longitude",
-      "description": "The geographic longitude coordinate of the household location."
+      "description": "The month in which the household survey form was submitted, in the format YYYY-MM. The day and the time of day are not published."
     },
     {
       "@type": "PropertyValue",
@@ -331,6 +342,11 @@ interventions in underserved communities."><meta property="og:image" content="ht
       "@type": "PropertyValue",
       "name": "water_insufficiency_30days",
       "description": "Whether the household experienced water insufficiency in the past 30 days"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "water_insufficiency_30days_not_known",
+      "description": "TRUE if the respondent does not know whether the household experienced water insufficiency in the past 30 days."
     },
     {
       "@type": "PropertyValue",
@@ -563,7 +579,7 @@ interventions in underserved communities.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Package built with <a href="https://openwashdata.github.io/washr/" class="external-link">washr</a> 1.2.2. Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+  <p>Package built with <a href="https://openwashdata.github.io/washr/" class="external-link">washr</a> 1.3.2. Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>
