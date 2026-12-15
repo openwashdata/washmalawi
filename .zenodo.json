@@ -1,0 +1,144 @@
+{
+  "title": "WASH Household Level Survey Data 2018 - 2023",
+  "description": "<p>This package provides access to Water, Sanitation, and Hygiene (WASH) household-level survey data collected in Malawi between 2018 and 2023. The dataset includes comprehensive indicators for monitoring WASH-related Sustainable Development Goals at the household level.<\/p><p>Explore the data on a curated website: <a href=\"https://openwashdata.github.io/washmalawi/\">https://openwashdata.github.io/washmalawi/<\/a><\/p>",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Mhango, Emmanuel",
+      "orcid": "0000-0003-3197-6244"
+    },
+    {
+      "name": "Robertson, Donald"
+    },
+    {
+      "name": "Mandala, Chifundo"
+    },
+    {
+      "name": "Nzengo, M"
+    },
+    {
+      "name": "Nhlema, Muthi"
+    },
+    {
+      "name": "Banda, M."
+    },
+    {
+      "name": "Zinyongo, Khumbo"
+    },
+    {
+      "name": "Nedi, Christian"
+    },
+    {
+      "name": "Ngwena, Leman"
+    },
+    {
+      "name": "Kazembe, M"
+    },
+    {
+      "name": "Mthindi, Yankho"
+    },
+    {
+      "name": "Mofolo, E."
+    },
+    {
+      "name": "Bauleni, Jeffrey"
+    },
+    {
+      "name": "Malliot, Khallen"
+    },
+    {
+      "name": "Mtemangombe, Thandi"
+    },
+    {
+      "name": "Tembo, Tamandani"
+    },
+    {
+      "name": "Mlenga, Samuel"
+    },
+    {
+      "name": "Joshua, Dufter"
+    },
+    {
+      "name": "Mthunzi, Andrew"
+    },
+    {
+      "name": "Kafuwa, Martha"
+    },
+    {
+      "name": "Tembo, Takondwa"
+    },
+    {
+      "name": "Singogo, Peter"
+    },
+    {
+      "name": "Mkandawire, Goodwin"
+    },
+    {
+      "name": "Msiska, Monica"
+    },
+    {
+      "name": "Chilora, Lemekezani"
+    },
+    {
+      "name": "Jambo, Tendai"
+    },
+    {
+      "name": "Kanyinji, William"
+    },
+    {
+      "name": "Kanyinji, Chikondi"
+    },
+    {
+      "name": "Kamamkhudza, Madalitso"
+    },
+    {
+      "name": "Siliya, Sylvia"
+    },
+    {
+      "name": "K Gadi, Edward"
+    },
+    {
+      "name": "Echika, Buli"
+    },
+    {
+      "name": "Monjeza, Sunganani"
+    },
+    {
+      "name": "Macheke, Derick"
+    },
+    {
+      "name": "Chinawa, Fatsani"
+    },
+    {
+      "name": "Sunthika, Jonathan"
+    },
+    {
+      "name": "Phiri, Precious"
+    },
+    {
+      "name": "Mphero, Bright"
+    },
+    {
+      "name": "Kananji, Rodney"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["WASH", "water", "sanitation", "hygiene", "Malawi", "household survey", "SDG"],
+  "version": "2.0.0",
+  "communities": [
+    {
+      "identifier": "openwashdata"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/openwashdata/washmalawi",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://openwashdata.github.io/washmalawi/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
